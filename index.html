@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eCourt AI Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>eCourt AI Dashboard</h1>
+            <p>Transparency & Efficiency for Everyone</p>
+        </header>
+
+        <!-- Home View -->
+        <section id="home-view" class="view active">
+            <div class="updates-section">
+                <h2>Latest Case Updates</h2>
+                <div id="updates-ticker" class="ticker">
+                    <!-- Dynamic updates will be loaded here -->
+                </div>
+            </div>
+
+            <div class="nav-grid">
+                <div class="nav-card" onclick="navigateTo('prioritization')">
+                    <div class="icon">⚖️</div>
+                    <h3>Case Prioritization System</h3>
+                    <p>Understand why certain cases are heard first.</p>
+                </div>
+                <div class="nav-card" onclick="navigateTo('law-impact')">
+                    <div class="icon">📜</div>
+                    <h3>Law Impact System</h3>
+                    <p>See how new laws affect you and ongoing cases.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Case Prioritization View -->
+        <section id="prioritization-view" class="view hidden">
+            <button class="back-btn" onclick="navigateTo('home')">← Back to Home</button>
+            <h2>Case Prioritization Analysis</h2>
+
+            <div class="search-section">
+                <input type="text" id="case-search" placeholder="Enter Case Number (e.g., CASE-101)...">
+                <button onclick="searchCase()">Analyze</button>
+            </div>
+
+            <div id="case-results" class="results-container hidden">
+                <div class="info-panel">
+                    <h3 id="case-title"></h3>
+                    <div class="ai-box">
+                        <h4>🤖 AI Explanation</h4>
+                        <p id="case-explanation"></p>
+                        <div class="key-factors">
+                            <h5>Key Factors:</h5>
+                            <ul id="case-factors"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="priorityChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Law Impact View -->
+        <section id="law-impact-view" class="view hidden">
+            <button class="back-btn" onclick="navigateTo('home')">← Back to Home</button>
+            <h2>Law Impact Analysis</h2>
+
+            <div class="selection-section">
+                <label for="law-select">Select a Law or Amendment:</label>
+                <select id="law-select" onchange="analyzeLaw()">
+                    <option value="">-- Select a Law --</option>
+                    <option value="env_prot_2024">Environmental Protection Act 2024</option>
+                    <option value="digital_privacy_amd">Digital Privacy Amendment</option>
+                    <option value="rent_control_act">Rent Control & Tenant Safety Act</option>
+                </select>
+            </div>
+
+            <div id="law-results" class="results-container hidden">
+                <div class="info-panel">
+                    <h3 id="law-title"></h3>
+                    <div class="ai-box">
+                        <h4>🤖 AI Explanation</h4>
+                        <p id="law-explanation"></p>
+                        <div class="impact-points">
+                            <h5>Specific Clauses & Impacts:</h5>
+                            <ul id="law-impacts"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="impactChart"></canvas>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
